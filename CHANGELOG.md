@@ -23,6 +23,11 @@
   directly in Claude and Claude Code.
 - Apache-2.0 license.
 
+### Changed
+
+- The server instructions point at the help center and its `llms.txt` for
+  questions about using the Synapdeck app.
+
 ### Removed
 
 - `synapdeck-getting-started`. Its concepts are now the MCP server
