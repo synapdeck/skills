@@ -27,9 +27,9 @@ npx skills add synapdeck.com
 ```
 
 **Any MCP client, skills aside**
-Connect to `https://synapdeck.com/api/mcp` (Streamable HTTP, OAuth 2.1).
+Connect to `https://app.synapdeck.com/api/mcp` (Streamable HTTP, OAuth 2.1).
 Authorization metadata is published at
-`https://synapdeck.com/.well-known/oauth-protected-resource`.
+`https://app.synapdeck.com/.well-known/oauth-protected-resource/api/mcp`.
 
 ## Layout
 

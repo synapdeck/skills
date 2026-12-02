@@ -13,7 +13,7 @@
   "mcpServers": {
     "synapdeck": {
       "type": "http",
-      "url": "https://synapdeck.com/api/mcp"
+      "url": "https://app.synapdeck.com/api/mcp"
     }
   }
 }
