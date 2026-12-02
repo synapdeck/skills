@@ -23,7 +23,7 @@ Customize → Plugins → Add from a repository → `synapdeck/skills`
 **Codex CLI, OpenCode, Cursor, and other `npx skills` clients**
 
 ```bash
-npx skills add synapdeck.com
+npx skills add https://synapdeck.com
 ```
 
 **Any MCP client, skills aside**
