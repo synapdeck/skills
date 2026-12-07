@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T04:17:00.135Z",
-  "sourceCommit": "302ebd3f59ef0b3d1850aa2ce15dedd717d70665",
+  "generatedAt": "2026-12-07T05:25:19.015Z",
+  "sourceCommit": "ca27b53ea428215eedabd3fc89f9569f6d54dd49",
   "mcpTools": [
     "add_peer_relationship",
     "add_prerequisite",
@@ -64,8 +64,10 @@
     "remove_prerequisite",
     "remove_private_note_tags",
     "remove_template",
+    "reset_cards",
     "search_notes",
     "semantic_search_notes",
+    "set_card_flag",
     "set_default_scheduling_config",
     "set_template_prerequisites",
     "suspend_cards",
@@ -74,6 +76,8 @@
     "undelete_derivation_method",
     "undelete_note",
     "undelete_note_type",
+    "undo_last_review",
+    "unsuspend_cards",
     "unsuspend_deck",
     "update_deck",
     "update_derivation_method",
