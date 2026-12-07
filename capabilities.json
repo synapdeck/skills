@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-25T02:48:16.197Z",
-  "sourceCommit": "bec1d59edd4a12c423a2bae1788fa5c964c390af",
+  "generatedAt": "2026-12-07T03:05:45.431Z",
+  "sourceCommit": "0fb30ce957210e9bfb9d3f68d7426fac31dc7a8c",
   "mcpTools": [
     "add_peer_relationship",
     "add_prerequisite",
@@ -53,6 +53,7 @@
     "list_tags",
     "list_team_members",
     "list_teams",
+    "move_deck",
     "move_notes",
     "preview_ad_hoc_script",
     "preview_card",
