@@ -5,8 +5,8 @@ spaced-repetition flashcard platform, plus a connection to Synapdeck's hosted
 MCP server.
 
 This repository is the source of truth for every distribution channel. It is
-also a Claude plugin marketplace, so adding it in Claude installs the skills
-and the MCP connector in one step.
+also a plugin marketplace for Claude, Codex, and ChatGPT workspaces. Each
+plugin bundles the same skills and hosted MCP connector.
 
 ## Install
 
@@ -20,7 +20,29 @@ Customize → Plugins → Add from a repository → `synapdeck/skills`
 /plugin install synapdeck@synapdeck
 ```
 
-**Codex CLI, OpenCode, Cursor, and other `npx skills` clients**
+**Codex CLI**
+
+```bash
+codex plugin marketplace add synapdeck/skills
+codex plugin add synapdeck@synapdeck
+```
+
+For a local checkout, pass its absolute path in the first command. Start a
+new Codex session, connect your invited Synapdeck account when prompted, and
+try “Show me how my decks are organized.”
+
+**ChatGPT workspaces**
+
+A workspace admin can open **Admin → Plugins → Add → Import marketplace**,
+enter `https://github.com/synapdeck/skills`, and leave **Path** empty.
+Select **Synapdeck** in the import results and enable access for the intended
+members. Members install it from their workspace’s Plugins tab and connect
+their own invited Synapdeck account. A workspace import can run before a
+public directory release. Check the imported plugin for a **Desktop only**
+label to see where members can use it.
+[OpenAI’s GitHub import guide](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+
+**OpenCode, Cursor, and other `npx skills` clients (skills only)**
 
 ```bash
 npx skills add https://synapdeck.com
@@ -37,6 +59,10 @@ Authorization metadata is published at
 .claude-plugin/
   marketplace.json   # this repo as a Claude marketplace; the plugin source is "./"
   plugin.json        # the plugin itself: metadata + the Synapdeck MCP server
+.agents/plugins/marketplace.json  # ChatGPT workspace and Codex marketplace
+plugin.json          # portable plugin, directory listing, and public review cases
+mcp.json             # hosted server for repo installs
+assets/synapdeck.png # directory and composer icon
 shared/
   <topic>.md         # reference material written once; copied into the skills that declare it
   server-instructions.md  # header of instructions.md
@@ -90,9 +116,39 @@ bun run validate
 bun test
 ```
 
-Neither manifest sets a `version`. A pinned version would mean users only
+Neither Claude manifest sets a `version`. A pinned version would mean users only
 receive updates when that string changes — leaving it unset is what makes
 pushing to the default branch the release for Claude clients.
+
+## Prepare the ChatGPT review ZIP
+
+From this repository, run the following with a new output filename:
+
+```bash
+python3 scripts/package-chatgpt.py ../synapdeck-chatgpt.zip
+```
+
+The ZIP contains the portable manifests, skills, icon, and license. The
+packager adds the public importer’s explicit OAuth endpoints to
+`mcp.json`. Repo installs discover OAuth from the hosted server. Increment
+`plugin.json`’s version when releasing changed OpenAI plugin contents.
+
+The public review cases live in `plugin.json`. Before submission, refresh
+the invite-only wording and membership requirement for launch. Reconcile
+`publication.countries` with the monorepo’s `COUNTRY_CODES` minus
+`restrictedJurisdictions.json` country entries. Subdivision restrictions
+continue to apply on Synapdeck.
+
+Use an invited test account with a **Review Botany** deck containing a
+**Leaves** subdeck. Start without a **Review Field Notes** deck. Record
+the installed plugin finding **Review Botany**, displaying **Leaves**,
+previewing the proposed plant-name/habitat flashcards, and explaining the
+calendar limitation. Show the actual results and keep sign-in details off
+screen. Verify playback from a signed-out browser, then set
+`review.demo_recording_url` under `extensions.com.openai` and rebuild.
+Use the secure portal fields for reviewer access and run the five positive
+and three negative cases on the connected draft. See the
+[OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
 
 ## License
 
@@ -101,7 +157,8 @@ modify these skills, but may not identify itself by the Synapdeck name.
 
 ## Consumers
 
-Pushing here releases to Claude clients immediately. The other channels are
+Pushing here releases to Claude clients immediately. Codex and ChatGPT workspace
+marketplaces receive updates when their sources refresh. The discovery feeds are
 built by the Synapdeck monorepo from a pinned revision of this repository:
 `https://synapdeck.com/.well-known/agent-skills/` (per the Cloudflare
 agent-skills-discovery RFC) and the `npx skills` marketplace listing. A skill
