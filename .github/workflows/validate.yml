@@ -20,7 +20,7 @@ jobs:
       - name: Check plugin manifests are valid JSON
         run: |
           bun -e '
-            for (const path of [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json"]) {
+            for (const path of [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", ".agents/plugins/marketplace.json", "plugin.json", "mcp.json"]) {
               JSON.parse(await Bun.file(path).text());
               console.log(`OK: ${path}`);
             }
